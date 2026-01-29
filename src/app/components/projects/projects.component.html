@@ -1,0 +1,32 @@
+<section id="projects" class="section projects">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">
+        <i class="fas fa-images"></i>
+        <span>Portfólio</span>
+      </div>
+      <h2>Galeria de Projetos</h2>
+      <p>Conheça exemplos representativos das capacidades técnicas de nossa equipe em diversos segmentos do setor</p>
+    </div>
+    
+    <div class="projects-grid">
+      @for (project of projects; track project.title; let i = $index) {
+        <div class="project-card" [style.animation-delay]="(i * 0.1) + 's'">
+          <div class="project-image">
+            <img [src]="project.image" [alt]="project.title" loading="lazy" />
+            <div class="project-overlay">
+              <div class="project-info">
+                <span class="project-category">{{ project.category }}</span>
+                <h4>{{ project.title }}</h4>
+              </div>
+              <div class="project-action">
+                <i class="fas fa-expand"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

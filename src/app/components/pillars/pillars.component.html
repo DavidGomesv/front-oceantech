@@ -1,0 +1,24 @@
+<section class="section pillars">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">
+        <i class="fas fa-gem"></i>
+        <span>Nossos Pilares</span>
+      </div>
+      <h2>Valores que Guiam Nossa Atuação</h2>
+      <p>Os princípios fundamentais que sustentam nossa excelência operacional e nos tornam referência no setor</p>
+    </div>
+    
+    <div class="pillars-grid">
+      @for (pillar of pillars; track pillar.title; let i = $index) {
+        <div class="pillar-card" [style.animation-delay]="(i * 0.1) + 's'">
+          <div class="pillar-icon">
+            <i class="fas" [class]="pillar.icon"></i>
+          </div>
+          <h3>{{ pillar.title }}</h3>
+          <p>{{ pillar.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

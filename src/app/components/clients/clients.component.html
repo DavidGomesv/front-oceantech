@@ -1,0 +1,31 @@
+<section class="section clients">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">
+        <i class="fas fa-users"></i>
+        <span>Clientes</span>
+      </div>
+      <h2>Quem Confia em Nós</h2>
+      <p>Empresas líderes do setor que confiam na competência técnica e qualidade operacional da OCEANTECH</p>
+    </div>
+    
+    <div class="clients-grid">
+      @for (client of clients; track client.name; let i = $index) {
+        <div class="client-card" [style.animation-delay]="(i * 0.08) + 's'">
+          <div class="client-logo">
+            <img [src]="client.logo" [alt]="client.name" loading="lazy" />
+          </div>
+        </div>
+      }
+    </div>
+    
+    @if (clients.length === 0) {
+      <div class="no-clients">
+        <i class="fas fa-info-circle"></i>
+        <p>Adicione logos dos clientes na pasta <code>/src/assets/clients/</code></p>
+        <small>Formatos aceitos: .jpg, .jpeg, .png, .svg, .webp</small>
+      </div>
+    }
+    
+  </div>
+</section>

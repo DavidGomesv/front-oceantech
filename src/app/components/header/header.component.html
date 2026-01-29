@@ -1,0 +1,60 @@
+<header class="header" [class.scrolled]="isScrolled()">
+  <div class="container">
+    <div class="header-inner">
+      <!-- Logo -->
+      <a href="#hero" class="logo" (click)="scrollTo('#hero'); $event.preventDefault()">
+        <div class="logo-icon">
+          <!-- <i class="fas fa-anchor"></i> -->
+           <img src="assets/general/logo-transparente-branca.png" alt="">
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">OCEANTECH</span>
+          <span class="logo-tagline">Service & Engineering</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="nav-desktop">
+        @for (link of navLinks; track link.href) {
+          <a 
+            [href]="link.href" 
+            class="nav-link"
+            (click)="scrollTo(link.href); $event.preventDefault()">
+            {{ link.label }}
+          </a>
+        }
+        <a href="https://wa.me/5579999135228" target="_blank" class="btn btn-whatsapp btn-sm">
+          <i class="fab fa-whatsapp"></i>
+          WhatsApp
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="mobile-toggle" (click)="toggleMobileMenu()" [attr.aria-expanded]="isMobileMenuOpen()">
+        <span class="hamburger" [class.active]="isMobileMenuOpen()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation -->
+  <nav class="nav-mobile" [class.open]="isMobileMenuOpen()">
+    <div class="nav-mobile-inner">
+      @for (link of navLinks; track link.href) {
+        <a 
+          [href]="link.href" 
+          class="nav-link"
+          (click)="scrollTo(link.href); $event.preventDefault()">
+          {{ link.label }}
+        </a>
+      }
+      <a href="https://wa.me/5579999135228" target="_blank" class="btn btn-whatsapp">
+        <i class="fab fa-whatsapp"></i>
+        Fale pelo WhatsApp
+      </a>
+    </div>
+  </nav>
+</header>

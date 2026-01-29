@@ -1,0 +1,32 @@
+<section id="differentials" class="section differentials">
+  <div class="differentials-bg">
+    <img 
+      src="https://images.unsplash.com/photo-1600221574280-9bcd5d108100?auto=format&fit=crop&w=1920&q=80" 
+      alt="Industrial background"
+    />
+    <div class="differentials-overlay"></div>
+  </div>
+  
+  <div class="container">
+    <div class="section-header light">
+      <div class="section-tag">
+        <i class="fas fa-star"></i>
+        <span>Diferenciais</span>
+      </div>
+      <h2>Por que Escolher a OCEANTECH?</h2>
+      <p>Conheça os diferenciais competitivos que nos tornam a escolha certa para seu projeto</p>
+    </div>
+    
+    <div class="differentials-grid">
+      @for (diff of differentials; track diff.title; let i = $index) {
+        <div class="diff-card" [style.animation-delay]="(i * 0.1) + 's'">
+          <div class="diff-icon">
+            <i class="fas" [class]="diff.icon"></i>
+          </div>
+          <h3>{{ diff.title }}</h3>
+          <p>{{ diff.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
