@@ -34,10 +34,11 @@ import { CtaComponent } from '../../components/cta/cta.component';
     <app-services></app-services>
     <app-differentials></app-differentials>
     <app-projects></app-projects>
-    <app-partners></app-partners>
     <app-clients></app-clients>
     <app-cta></app-cta>
     <app-contact></app-contact>
   `
 })
+
+    // <app-partners></app-partners>
 export class HomeComponent {}
