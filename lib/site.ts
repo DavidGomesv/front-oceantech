@@ -7,6 +7,7 @@ export const SITE = {
   telefoneHref: 'tel:+5579999135228',
   whatsappNumero: '5579999135228',
   local: 'Aracaju, SE',
+  instagram: 'https://www.instagram.com/oceantech_se/',
 } as const;
 
 export function whatsappHref(mensagem?: string) {

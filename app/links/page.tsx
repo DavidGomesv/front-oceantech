@@ -33,12 +33,6 @@ const itens: Item[] = [
     nativo: true,
   },
   { rotulo: 'Ligar agora', descricao: SITE.telefone, href: SITE.telefoneHref, nativo: true },
-  {
-    rotulo: 'Como chegar',
-    descricao: SITE.local,
-    href: 'https://www.google.com/maps/search/?api=1&query=Aracaju%2C%20SE',
-    externo: true,
-  },
 ];
 
 function Seta({ externo }: { externo?: boolean }) {

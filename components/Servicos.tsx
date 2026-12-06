@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { servicos } from '@/lib/content';
 
 export function Servicos() {
@@ -26,7 +27,15 @@ export function Servicos() {
                     </span>
                     <span className="mais mt-3" aria-hidden="true" />
                   </summary>
-                  <p className="max-w-2xl pb-8 pr-10 text-lg leading-relaxed">{s.descricao}</p>
+                  <div className="pb-8 pr-10">
+                    <p className="max-w-2xl text-lg leading-relaxed">{s.descricao}</p>
+                    <Link
+                      href={`/servicos/${s.slug}`}
+                      className="mt-4 inline-block font-bold text-verde underline underline-offset-4 hover:text-laranja"
+                    >
+                      Ver página de {s.titulo.toLowerCase()}
+                    </Link>
+                  </div>
                 </details>
               </li>
             ))}

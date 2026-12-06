@@ -11,13 +11,14 @@ export function GET() {
 
 ## Serviços
 
-${servicos.map((s) => `- ${s.titulo}: ${s.descricao}`).join('\n')}
+${servicos.map((s) => `- [${s.titulo}](${SITE.url}/servicos/${s.slug}): ${s.descricao}`).join('\n')}
 
 ## Contato
 
 - Site: ${SITE.url}
 - WhatsApp e telefone: ${SITE.telefone}
 - E-mail: ${SITE.email}
+- Instagram: ${SITE.instagram}
 - Base: ${SITE.local}
 `;
   return new Response(corpo, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

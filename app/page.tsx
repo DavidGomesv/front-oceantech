@@ -29,13 +29,14 @@ const dadosEstruturados = {
       image: `${SITE.url}/img/capa.jpg`,
       address: { '@type': 'PostalAddress', addressLocality: 'Aracaju', addressRegion: 'SE', addressCountry: 'BR' },
       areaServed: { '@type': 'Country', name: 'Brasil' },
+      sameAs: [SITE.instagram],
       knowsAbout: certificacoes,
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Serviços',
         itemListElement: servicos.map((s) => ({
           '@type': 'Offer',
-          itemOffered: { '@type': 'Service', name: s.titulo, description: s.descricao },
+          itemOffered: { '@type': 'Service', name: s.titulo, description: s.descricao, url: `${SITE.url}/servicos/${s.slug}` },
         })),
       },
     },

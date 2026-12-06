@@ -20,7 +20,7 @@ export function Contato() {
           </a>
         </div>
 
-        <dl className="mt-16 grid gap-8 border-t border-nevoa/25 pt-8 sm:grid-cols-3">
+        <dl className="mt-16 grid gap-8 border-t border-nevoa/25 pt-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <dt className="text-sm text-nevoa/70">Telefone</dt>
             <dd>
@@ -34,6 +34,14 @@ export function Contato() {
             <dd>
               <a href={`mailto:${SITE.email}`} className="text-xl font-bold hover:text-laranja">
                 {SITE.email}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt className="text-sm text-nevoa/70">Instagram</dt>
+            <dd>
+              <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className="text-xl font-bold hover:text-laranja">
+                @oceantech_se
               </a>
             </dd>
           </div>
