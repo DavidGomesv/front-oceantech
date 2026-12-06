@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: 'Links',
   description: 'Links oficiais da OCEANTECH Service & Engineering: WhatsApp, site, serviços, projetos e contato.',
   alternates: { canonical: '/links' },
+  robots: { index: false, follow: true },
 };
 
 const mensagem = 'Olá! Vim pelo Instagram da OCEANTECH e gostaria de solicitar um orçamento.';

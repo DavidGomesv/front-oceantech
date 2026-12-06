@@ -4,20 +4,51 @@ import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
 import { Metodo } from '@/components/Metodo';
+import { Perguntas, perguntas } from '@/components/Perguntas';
 import { Projetos } from '@/components/Projetos';
 import { Servicos } from '@/components/Servicos';
 import { Sobre } from '@/components/Sobre';
+import { certificacoes, servicos } from '@/lib/content';
 import { SITE } from '@/lib/site';
 
+// Só dados que já aparecem no site. Endereço completo, horário e redes sociais entram aqui quando existirem.
 const dadosEstruturados = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'OCEANTECH Service & Engineering',
-  url: SITE.url,
-  email: SITE.email,
-  telephone: '+55 79 99913-5228',
-  logo: `${SITE.url}/img/logo-branca.png`,
-  address: { '@type': 'PostalAddress', addressLocality: 'Aracaju', addressRegion: 'SE', addressCountry: 'BR' },
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${SITE.url}/#empresa`,
+      name: 'OCEANTECH Service & Engineering',
+      alternateName: 'OCEANTECH',
+      url: SITE.url,
+      description:
+        'Engenharia naval, offshore e industrial: elétrica, automação, mecânica, soldagem, manutenção preditiva e outros serviços para embarcações, plataformas e indústria.',
+      email: SITE.email,
+      telephone: '+55 79 99913-5228',
+      logo: `${SITE.url}/icon.png`,
+      image: `${SITE.url}/img/capa.jpg`,
+      address: { '@type': 'PostalAddress', addressLocality: 'Aracaju', addressRegion: 'SE', addressCountry: 'BR' },
+      areaServed: { '@type': 'Country', name: 'Brasil' },
+      knowsAbout: certificacoes,
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Serviços',
+        itemListElement: servicos.map((s) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: s.titulo, description: s.descricao },
+        })),
+      },
+    },
+    { '@type': 'WebSite', '@id': `${SITE.url}/#site`, url: SITE.url, name: 'OCEANTECH', inLanguage: 'pt-BR' },
+    {
+      '@type': 'FAQPage',
+      mainEntity: perguntas.map((p) => ({
+        '@type': 'Question',
+        name: p.pergunta,
+        acceptedAnswer: { '@type': 'Answer', text: p.resposta },
+      })),
+    },
+  ],
 };
 
 export default function Home() {
@@ -31,6 +62,7 @@ export default function Home() {
         <Servicos />
         <Metodo />
         <Projetos />
+        <Perguntas />
         <Contato />
       </main>
       <Footer />

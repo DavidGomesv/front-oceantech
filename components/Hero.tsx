@@ -9,8 +9,8 @@ export function Hero() {
           Engenharia técnica para o offshore, o naval e a indústria.
         </h1>
         <p className="mt-6 max-w-[34rem] text-lg text-nevoa/90 md:text-xl">
-          Soluções integradas de elétrica, automação, mecânica e manutenção para as operadoras de óleo, gás e energia do
-          Brasil. Equipe 100% certificada, em conformidade com as NRs.
+          Soluções integradas de elétrica, automação, mecânica e manutenção para as operadoras de óleo, gás e energia, com
+          base em Aracaju (SE). Equipe 100% certificada, em conformidade com as NRs.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="btn btn-primario">
