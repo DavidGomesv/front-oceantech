@@ -11,12 +11,12 @@ const archivo = Archivo({
 });
 
 const descricao =
-  'Elétrica, automação, soldagem, mecânica e manutenção preditiva para embarcações, plataformas e indústria. Equipe certificada NR-10, NR-33 e NR-35. Aracaju, SE.';
+  'Manutenção de embarcações, serviços offshore e industriais em Sergipe: elétrica, automação, soldagem e mecânica. Base em Aracaju. Equipe certificada NRs.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: 'OCEANTECH | Engenharia naval, offshore e industrial em Aracaju (SE)',
+    default: 'OCEANTECH | Manutenção naval e engenharia offshore em Sergipe',
     template: '%s | OCEANTECH',
   },
   description: descricao,
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     locale: 'pt_BR',
     url: SITE.url,
     siteName: 'OCEANTECH Service & Engineering',
-    title: 'OCEANTECH | Engenharia naval, offshore e industrial em Aracaju (SE)',
+    title: 'OCEANTECH | Manutenção naval e engenharia offshore em Sergipe',
     description: descricao,
     images: [{ url: '/img/capa.jpg', width: 2400, height: 1800, alt: 'Equipe da Oceantech ao lado de uma embarcação offshore' }],
   },

@@ -23,12 +23,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const servico = achar(slug);
   if (!servico) return {};
-  const descricao = `${servico.descricao} Atendimento a partir de Aracaju (SE). Peça orçamento pelo WhatsApp.`;
+  // Primeira frase da descrição + localização, cortada em palavra inteira para caber em ~160 caracteres.
+  const sufixo = ' Base em Aracaju (SE).';
+  let primeira = servico.descricao.split(/(?<=\.)\s/)[0];
+  if (primeira.length + sufixo.length > 160) {
+    // Corta na última vírgula que cabe, para a frase terminar inteira.
+    const corte = primeira.slice(0, 160 - sufixo.length).lastIndexOf(',');
+    primeira = corte > 40 ? primeira.slice(0, corte) + '.' : primeira.slice(0, 160 - sufixo.length - 1).replace(/\s+\S*$/, '') + '.';
+  }
+  const descricao = primeira + sufixo;
   return {
     title: `${servico.titulo} em Aracaju (SE)`,
-    description: descricao.length > 300 ? descricao.slice(0, 297) + '...' : descricao,
+    description: descricao,
     alternates: { canonical: `/servicos/${servico.slug}` },
-    openGraph: { type: 'article', url: `${SITE.url}/servicos/${servico.slug}`, title: `${servico.titulo} | OCEANTECH` },
+    openGraph: {
+      type: 'website',
+      locale: 'pt_BR',
+      siteName: 'OCEANTECH Service & Engineering',
+      url: `${SITE.url}/servicos/${servico.slug}`,
+      title: `${servico.titulo} em Aracaju (SE)`,
+      description: descricao,
+      images: [{ url: servico.foto?.src ?? '/img/capa.jpg' }],
+    },
   };
 }
 
@@ -51,7 +67,10 @@ export default async function ServicoPage({ params }: Props) {
         url,
         serviceType: servico.titulo,
         provider: { '@type': 'ProfessionalService', '@id': `${SITE.url}/#empresa`, name: 'OCEANTECH Service & Engineering' },
-        areaServed: { '@type': 'Country', name: 'Brasil' },
+        areaServed: [
+          { '@type': 'AdministrativeArea', name: 'Sergipe' },
+          { '@type': 'Country', name: 'Brasil' },
+        ],
       },
       {
         '@type': 'BreadcrumbList',

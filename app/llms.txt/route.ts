@@ -1,4 +1,5 @@
 import { certificacoes, servicos } from '@/lib/content';
+import { hubs } from '@/lib/hubs';
 import { SITE } from '@/lib/site';
 
 export const dynamic = 'force-static';
@@ -7,7 +8,11 @@ export const dynamic = 'force-static';
 export function GET() {
   const corpo = `# OCEANTECH Service & Engineering
 
-> Empresa de engenharia naval, offshore e industrial com base em ${SITE.local}. Presta serviços técnicos de elétrica, automação, mecânica, soldagem, manutenção preditiva e outros para embarcações, plataformas e plantas industriais, em conformidade com ${certificacoes.join(', ')}.
+> Empresa de engenharia naval, offshore e industrial com base em ${SITE.local} e atuação em Sergipe. Presta serviços técnicos de elétrica, automação, mecânica, soldagem, manutenção preditiva e outros para embarcações, plataformas e plantas industriais, em conformidade com ${certificacoes.join(', ')}.
+
+## Temas
+
+${hubs.map((h) => `- [${h.h1}](${SITE.url}/${h.slug}): ${h.descricao}`).join('\n')}
 
 ## Serviços
 

@@ -1,3 +1,4 @@
+import { Atuacao } from '@/components/Atuacao';
 import { Certificacoes } from '@/components/Certificacoes';
 import { Contato } from '@/components/Contato';
 import { Footer } from '@/components/Footer';
@@ -28,7 +29,11 @@ const dadosEstruturados = {
       logo: `${SITE.url}/icon.png`,
       image: `${SITE.url}/img/capa.jpg`,
       address: { '@type': 'PostalAddress', addressLocality: 'Aracaju', addressRegion: 'SE', addressCountry: 'BR' },
-      areaServed: { '@type': 'Country', name: 'Brasil' },
+      areaServed: [
+        { '@type': 'AdministrativeArea', name: 'Sergipe' },
+        { '@type': 'City', name: 'Aracaju' },
+        { '@type': 'Country', name: 'Brasil' },
+      ],
       sameAs: [SITE.instagram],
       knowsAbout: certificacoes,
       hasOfferCatalog: {
@@ -41,6 +46,15 @@ const dadosEstruturados = {
       },
     },
     { '@type': 'WebSite', '@id': `${SITE.url}/#site`, url: SITE.url, name: 'OCEANTECH', inLanguage: 'pt-BR' },
+    {
+      '@type': 'WebPage',
+      '@id': `${SITE.url}/#pagina`,
+      url: SITE.url,
+      name: 'OCEANTECH | Manutenção naval e engenharia offshore em Sergipe',
+      isPartOf: { '@id': `${SITE.url}/#site` },
+      about: { '@id': `${SITE.url}/#empresa` },
+      inLanguage: 'pt-BR',
+    },
     {
       '@type': 'FAQPage',
       mainEntity: perguntas.map((p) => ({
@@ -61,6 +75,7 @@ export default function Home() {
         <Certificacoes />
         <Sobre />
         <Servicos />
+        <Atuacao />
         <Metodo />
         <Projetos />
         <Perguntas />
