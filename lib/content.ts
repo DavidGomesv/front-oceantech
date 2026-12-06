@@ -185,23 +185,3 @@ export const projetos = [
 export const clientes = [
   { nome: 'Hornbeck Offshore', logo: '/clients/Hornbeck_Offshore.jpg' },
 ];
-
-export const linksBio = [
-  {
-    rotulo: 'Solicite um orçamento',
-    descricao: 'Fale agora com a equipe no WhatsApp',
-    destaque: true,
-    tipo: 'whatsapp',
-  },
-  { rotulo: 'Site oficial', descricao: 'Conheça a OCEANTECH', href: '/' },
-  {
-    rotulo: 'Nossos serviços',
-    descricao: 'Elétrica, automação, mecânica, preditiva e mais',
-    href: '/#servicos',
-  },
-  {
-    rotulo: 'Projetos realizados',
-    descricao: 'Veja alguns dos nossos trabalhos',
-    href: '/#projetos',
-  },
-] as const;
