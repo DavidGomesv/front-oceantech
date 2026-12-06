@@ -1,0 +1,158 @@
+@import 'tailwindcss';
+
+/*
+  Sistema visual: editorial industrial.
+  Cores tiradas do que existe na operação: o verde do brasão, o laranja dos macacões
+  e o casco escuro dos navios. Nada de gradiente decorativo.
+*/
+@theme {
+  --color-casco: #0c1512;
+  --color-verde: #034d2d;
+  --color-verde-claro: #0a6b41;
+  --color-laranja: #f0580f;
+  --color-nevoa: #f2f4f1;
+  --color-aco: #c9d0cb;
+  --color-grafite: #3b4742;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-nevoa);
+  color: var(--color-casco);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Títulos: Archivo em largura condensada, peso alto */
+.display {
+  font-weight: 800;
+  font-stretch: 68%;
+  line-height: 0.94;
+  letter-spacing: -0.005em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-laranja);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-laranja);
+  color: var(--color-casco);
+}
+
+/* Botões: um par só (principal laranja, secundário em contorno) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 700;
+  font-stretch: 90%;
+  line-height: 1.1;
+  border: 2px solid transparent;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    border-color 0.15s,
+    transform 0.1s;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-primario {
+  background: var(--color-laranja);
+  color: var(--color-casco);
+}
+.btn-primario:hover {
+  background: #ff6a22;
+}
+.btn-contorno {
+  border-color: currentColor;
+}
+.btn-contorno:hover {
+  background: var(--color-nevoa);
+  color: var(--color-casco);
+  border-color: var(--color-nevoa);
+}
+
+/* Entrada única do hero */
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-entrada {
+  animation: subir 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-entrada {
+    animation: none;
+  }
+}
+
+/* Foto com zoom suave no hover, dentro do próprio quadro */
+.foto-zoom img {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .foto-zoom:hover img {
+    transform: scale(1.03);
+  }
+}
+
+/* Lista de serviços (details nativo) */
+details.servico > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details.servico > summary::-webkit-details-marker {
+  display: none;
+}
+details.servico .mais {
+  position: relative;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+details.servico .mais::before,
+details.servico .mais::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  transition: transform 0.2s;
+}
+details.servico .mais::after {
+  transform: rotate(90deg);
+}
+details.servico[open] .mais::after {
+  transform: rotate(0deg);
+}
+details.servico[open] > summary {
+  color: var(--color-verde);
+}
