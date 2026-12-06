@@ -1,0 +1,53 @@
+<div class="links-page">
+  <div class="bg-waves" aria-hidden="true"></div>
+
+  <main class="links-card">
+    <header class="profile">
+      <div class="avatar">
+        <img src="assets/general/logo-transparente-branca.png" alt="Logo OCEANTECH" />
+      </div>
+      <h1>OCEANTECH</h1>
+      <p class="tagline">Service &amp; Engineering</p>
+      <p class="bio">
+        Engenharia naval, offshore e industrial com padrão de excelência.
+      </p>
+      <span class="badge">
+        <i class="fas fa-map-marker-alt"></i>
+        Aracaju, SE · Atuação em todo o Brasil
+      </span>
+    </header>
+
+    <nav class="links" aria-label="Links da OCEANTECH">
+      @for (link of links; track link.label) {
+        @if (link.route) {
+          <a class="link" [routerLink]="link.route" [fragment]="link.fragment">
+            <span class="link-icon"><i [class]="link.icon"></i></span>
+            <span class="link-text">
+              <strong>{{ link.label }}</strong>
+              <small>{{ link.description }}</small>
+            </span>
+            <i class="fas fa-chevron-right link-arrow"></i>
+          </a>
+        } @else {
+          <a
+            class="link"
+            [class.link-highlight]="link.highlight"
+            [href]="link.href"
+            [attr.target]="isExternal(link) ? '_blank' : null"
+            [attr.rel]="isExternal(link) ? 'noopener noreferrer' : null">
+            <span class="link-icon"><i [class]="link.icon"></i></span>
+            <span class="link-text">
+              <strong>{{ link.label }}</strong>
+              <small>{{ link.description }}</small>
+            </span>
+            <i class="fas fa-chevron-right link-arrow"></i>
+          </a>
+        }
+      }
+    </nav>
+
+    <footer class="links-footer">
+      <p>&copy; {{ currentYear }} OCEANTECH Service &amp; Engineering</p>
+    </footer>
+  </main>
+</div>
